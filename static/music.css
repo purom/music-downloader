@@ -1,0 +1,230 @@
+/* Music Downloader — this app's own pieces, on top of static/styles.css (the base sheet): same colour, timing and
+   motion tokens, same components and keyframes (rise, fadeIn, ring, slideIn/Out, api-wait, menuOpen …). */
+
+/* the page: no drawing grid — scope.js draws one quiet line across it instead */
+.scope{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* header (it stacks above the cards so its menu can open over them) */
+.top{position:relative;z-index:20}
+.page-t.on{color:var(--ink);cursor:default}
+.brand .page-sub{max-width:660px}
+/* the logo: an equalizer. It dances while music comes in, and to the song itself while one plays (music.js) */
+.logo.eq .eb{fill:var(--accent);transform-box:fill-box;transform-origin:50% 50%;animation:eqBar .9s ease-in-out infinite alternate}
+.logo.eq .eb:nth-child(1){animation-duration:.82s;animation-delay:-.31s}
+.logo.eq .eb:nth-child(2){animation-duration:1.07s;animation-delay:-.74s}
+.logo.eq .eb:nth-child(3){animation-duration:.69s;animation-delay:-.12s}
+.logo.eq .eb:nth-child(4){animation-duration:1.18s;animation-delay:-.95s}
+.logo.eq .eb:nth-child(5){animation-duration:.88s;animation-delay:-.5s}
+@keyframes eqBar{from{transform:scaleY(.24)}to{transform:scaleY(1)}}
+.logo.eq.live .eb{animation:none!important;transition:transform .08s linear}
+button.api-badge{appearance:none;background:transparent;cursor:pointer;font:500 12px/1 var(--mono);transition:color .3s,border-color .3s,background .3s,transform .2s var(--spring)}
+button.api-badge:hover{border-color:var(--ink-3);color:var(--ink)}
+button.api-badge:active{transform:scale(.96)}
+.menu-pop{width:340px}
+.menu-pop .mi.ok{background:var(--ok-soft);color:var(--ok)}
+.menu-pop .mi.bad{background:var(--warn-soft);color:var(--warn)}
+.menu-pop .mi svg{width:18px;height:18px}
+
+/* link and folder boxes: the stepper look, holding a text field */
+.urlbox,.pathbox{align-items:stretch}
+.urlbox .url-ic{display:grid;place-items:center;width:38px;flex:none;color:var(--ink-3);transition:color .3s}
+.urlbox:focus-within .url-ic{color:var(--accent)}
+.urlbox svg,.pathbox svg{width:16px;height:16px;display:block}
+.urlbox input,.pathbox input{font:500 13.5px/1.3 var(--mono);text-align:left;padding:12px 4px}
+.pathbox input{padding-left:12px}
+.urlbox button,.pathbox button{display:grid;place-items:center;width:40px}
+.urlbox #fetch-btn{margin:4px;width:36px;border-radius:7px;background:var(--accent);color:var(--on-accent);box-shadow:0 4px 14px var(--glow)}
+.urlbox #fetch-btn:hover{background:var(--accent-2);color:var(--on-accent)}
+.urlbox #fetch-btn svg{grid-area:1/1;transition:opacity .2s,transform .35s var(--spring)}
+.urlbox .i-busy{opacity:0;transform:scale(.4)}
+.urlbox.busy .i-go{opacity:0;transform:translateX(6px) scale(.5)}
+.urlbox.busy .i-busy{opacity:1;transform:none}
+.urlbox.busy .i-busy rect{animation:eqBar .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 50%}
+.urlbox.busy .i-busy rect:nth-child(2){animation-delay:-.2s}.urlbox.busy .i-busy rect:nth-child(3){animation-delay:-.4s}
+.urlbox.bump{animation:alertBump .4s var(--spring)}
+kbd{display:inline-block;min-width:18px;padding:0 4px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;background:var(--panel);font:500 10.5px/1.5 var(--mono);color:var(--ink-2);text-align:center}
+
+/* choice cards and toggles */
+.seg.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.seg .empty-note{grid-column:1/-1}
+.seg-opt.dis{cursor:not-allowed}
+.seg-opt.dis input{cursor:not-allowed}
+.seg-opt.dis span{opacity:.42}
+.seg-opt.dis:hover span{transform:none;box-shadow:none;border-color:var(--line)}
+.qtag{display:inline-block;margin-left:6px;padding:3px 5px;border-radius:5px;background:var(--ink);color:var(--panel);font:600 9.5px/1 var(--sans);letter-spacing:.05em;vertical-align:2px}
+.qtag.hdr,.qtag.hi{background:var(--accent);color:var(--on-accent)}
+.units.wide.two{grid-template-columns:repeat(2,1fr)}
+.units.wide.five{grid-template-columns:repeat(5,1fr)}
+.units button:disabled{opacity:.36;cursor:not-allowed}
+.flabel{margin-top:14px}
+.check input:disabled{opacity:.45;cursor:not-allowed}
+.check input:disabled+span{color:var(--ink-3)}
+.check em{font-style:normal;color:var(--ink-3)}
+.fmt-note{margin-top:8px}
+.name-eg{display:block;margin-top:8px;font:500 12px/1.5 var(--mono);color:var(--ink-2);overflow-wrap:anywhere}
+.name-eg b{font-weight:500;color:var(--accent)}
+#lang-wrap .chips{margin-top:0}
+.stock-body .units{margin-bottom:6px}
+.stock-body textarea{min-height:64px}
+.stock-foot code,.foot code{font:500 11.5px var(--mono);color:var(--ink-2)}
+.stock-foot .hint{line-height:1.6}
+[data-step]{animation:rise .35s var(--ease-out)}
+
+/* audio ⇄ video options swap like tabs: the old block slides out, the new one in from that side */
+.opt-panel{--dx:0px;--dy:14px}
+.opt-panel>.step:first-child{margin-top:22px}
+.opt-panel.enter{animation:slideIn .5s var(--ease-out) both}
+.opt-panel.leave{animation:slideOut .18s cubic-bezier(.4,0,1,1) both;pointer-events:none}
+
+/* right column: the song (or album) on top, the downloads under it */
+.side{display:flex;flex-direction:column;gap:16px;min-width:0}
+.results{min-height:260px}
+.res-in{display:flex;flex-direction:column;gap:14px}
+.res-in>*{animation:rise .5s var(--ease-out) both}
+.res-in>:nth-child(2){animation-delay:.05s}.res-in>:nth-child(3){animation-delay:.1s}.res-in>:nth-child(4){animation-delay:.15s}.res-in>:nth-child(5){animation-delay:.2s}.res-in>:nth-child(6){animation-delay:.25s}
+.res-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:320px;text-align:center;color:var(--ink-3);font-size:13.5px}
+.res-empty .logo{width:104px;height:60px}
+.res-empty b{display:block;margin-bottom:2px;color:var(--ink-2);font-size:15px}
+.res-empty .logo *,.loading .logo *{animation-play-state:running!important}
+.loading{display:flex;align-items:center;gap:12px;color:var(--ink-2);font-size:13.5px}
+.loading .logo{width:52px;height:30px}
+.sk{height:12px;margin:9px 0;border-radius:6px;background:var(--panel-2);border:1px solid var(--line);animation:api-wait 1.3s ease-in-out infinite}
+.sk.w40{width:40%}.sk.w90{width:92%}.sk.w60{width:62%}
+/* a song: square cover (the same centre crop the file gets), title, artist · album · year */
+.song{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
+@media (max-width:560px){.song{grid-template-columns:96px minmax(0,1fr);gap:14px}}
+.cover{position:relative;display:block;aspect-ratio:1;border-radius:12px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line);box-shadow:var(--shadow)}
+.cover img{display:block;width:100%;height:100%;object-fit:cover;animation:fadeIn .6s ease both;transition:transform .6s var(--ease-out)}
+a.cover:hover img{transform:scale(1.05)}
+.cover .dur{position:absolute;right:6px;bottom:6px;padding:4px 6px;border-radius:5px;background:rgba(0,0,0,.72);color:#fff;font:600 11px/1 var(--mono)}
+.cover .live{position:absolute;left:6px;top:6px;padding:4px 6px;border-radius:5px;background:var(--bad);color:#fff;font:600 10px/1 var(--sans);letter-spacing:.06em}
+.cover.sk-c{animation:api-wait 1.3s ease-in-out infinite}
+.smeta{min-width:0}
+.stitle{margin-top:6px;font:700 22px/1.2 var(--sans);letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.sby{margin-top:6px;font:500 14px/1.4 var(--sans);color:var(--ink-2)}
+.sby a{color:inherit;text-decoration:none;border-bottom:1px dashed var(--line);transition:color .2s,border-color .2s}
+.sby a:hover{color:var(--accent);border-color:var(--accent)}
+.ssub{margin-top:6px;font:400 12px/1.5 var(--mono);color:var(--ink-3);overflow-wrap:anywhere}
+.offer{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px dashed var(--accent-edge);border-radius:10px;background:var(--accent-soft);color:var(--accent);font:600 13px/1.3 var(--sans);cursor:pointer;transition:background .2s,transform .2s var(--spring)}
+.offer:hover{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.offer:active{transform:scale(.97)}
+.offer svg{width:16px;height:16px;flex:none}
+#abr-wrap>.step:first-child{margin-top:22px}
+/* tags you can correct before saving */
+.tagedit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
+.tagedit label{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tagedit label>span{font:600 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.tagedit input{width:100%;min-width:0;padding:9px 11px;border:1px solid var(--line);border-radius:9px;background:var(--panel-2);color:var(--ink);font:500 13.5px/1.3 var(--sans);transition:border-color .2s,box-shadow .2s,background .2s}
+.tagedit input:hover{border-color:var(--ink-3)}
+.tagedit input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);background:var(--panel)}
+.tagedit input::placeholder{color:var(--ink-3)}
+.tagedit .guess{color:var(--ink-3);font-weight:400;text-transform:none;letter-spacing:0}
+.sum{display:flex;flex-direction:column;gap:14px}
+.dl .btn.primary{min-width:180px}
+.dl .btn svg{width:16px;height:16px}
+.dl .hint{font-family:var(--sans);font-size:12.5px;overflow-wrap:anywhere}
+.dl .hint b{font-family:var(--mono);font-weight:500;color:var(--ink-2)}
+.err-act{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.hero .err-detail{margin:10px 0 0;padding:8px 10px;max-height:140px;overflow:auto;border-radius:8px;background:var(--panel);font:400 11.5px/1.5 var(--mono);color:var(--ink-3);white-space:pre-wrap;overflow-wrap:anywhere}
+/* an album / playlist: its track list, each one can be left out */
+.tl-wrap{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.tl-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 12px;background:var(--panel-2);border-bottom:1px solid var(--line);font-size:13px}
+.tl-head .meta{font:500 12px var(--mono);color:var(--ink-2)}
+.tl{list-style:none;margin:0;padding:4px 0;max-height:330px;overflow:auto}
+.tl li{animation:fadeIn .4s ease both;animation-delay:calc(var(--i,0) * 18ms)}
+.tl label{display:grid;grid-template-columns:18px 26px minmax(0,1fr) auto;align-items:center;gap:10px;padding:7px 12px;cursor:pointer;transition:background .15s}
+.tl label:hover{background:var(--panel-2)}
+.tl .n{font:500 12px var(--mono);color:var(--ink-3);text-align:right}
+.tl .tt{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13.5px}
+.tl .tt small{margin-left:8px;font-size:12px;color:var(--ink-3)}
+.tl .td{font:500 12px var(--mono);color:var(--ink-2)}
+.tl li.gone label{cursor:not-allowed;opacity:.45}
+.tl li.off .tt,.tl li.off .td{color:var(--ink-3)}
+.tick{appearance:none;-webkit-appearance:none;margin:0;width:16px;height:16px;border:1.5px solid var(--ink-3);border-radius:5px;background:var(--panel);display:grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s,transform .2s var(--spring)}
+.tick::after{content:'';width:8px;height:4.5px;border:solid var(--on-accent);border-width:0 0 2px 2px;transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .2s var(--spring)}
+.tick:checked{background:var(--accent);border-color:var(--accent)}
+.tick:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.tick:indeterminate{background:var(--accent);border-color:var(--accent)}
+.tick:indeterminate::after{width:8px;height:0;border-width:0 0 2px 0;transform:none}
+.tick:active{transform:scale(.88)}
+.tick:disabled{opacity:.5;cursor:not-allowed}
+.tl-head label{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:600}
+
+/* downloads: one row per song — square cover with a play button, title · artist, and a waveform that fills as the file
+   comes in, then becomes the song's real waveform and its seek bar */
+.dls{margin-top:0;padding-bottom:16px}
+.jobs{display:flex;flex-direction:column;gap:10px}
+.jobs>.empty-note{margin-top:4px}
+.job{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px 10px 10px;
+  border:1px solid var(--line);border-radius:12px;background:var(--panel);transition:border-color .4s,opacity .4s,box-shadow .9s var(--ease-out),background .3s}
+.job.arriving{animation:rise .45s var(--ease-out) both}
+.job.goo-hit{border-color:var(--accent);box-shadow:0 0 0 3px var(--glow),0 0 22px var(--glow)}
+.job.flash{animation:ring 1s var(--ease-out)}
+.job.now{border-color:var(--accent-edge);background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.cv{position:relative;width:64px;height:64px;border-radius:10px;overflow:hidden;background:var(--panel-2);border:1px solid var(--line)}
+.cv img{display:block;width:100%;height:100%;object-fit:cover;animation:fadeIn .5s ease both}
+.cv .play{position:absolute;inset:0;display:grid;place-items:center;border:0;padding:0;background:rgba(10,12,16,.38);color:#fff;cursor:pointer;opacity:0;transition:opacity .2s,background .2s}
+.cv .play:disabled{display:none}
+.job[data-state="done"] .cv:hover .play,.job.now .cv .play,.cv .play:focus-visible{opacity:1}
+.cv .play svg{width:22px;height:22px;filter:drop-shadow(0 1px 3px rgba(0,0,0,.4));transition:transform .2s var(--spring)}
+.cv .play:hover svg{transform:scale(1.12)}
+.cv .play:active svg{transform:scale(.9)}
+.cv .play>span{grid-area:1/1;display:grid;place-items:center}
+.cv .play .i-pause,.cv .play .eqm{display:none}
+.cv .eqm{gap:2px;align-items:flex-end;height:16px}
+.cv .eqm i{width:3px;height:100%;border-radius:2px;background:#fff;transform-origin:50% 100%;animation:eqBar .7s ease-in-out infinite alternate}
+.cv .eqm i:nth-child(2){animation-delay:-.3s;animation-duration:.55s}.cv .eqm i:nth-child(3){animation-delay:-.5s;animation-duration:.8s}
+.job.playing .cv .play .i-play{display:none}
+.job.playing .cv .play .eqm{display:flex}
+.job.playing .cv .play:hover .eqm{display:none}
+.job.playing .cv .play:hover .i-pause{display:grid}
+.job-q{position:absolute;left:4px;top:4px;padding:2px 4px;border-radius:4px;background:rgba(0,0,0,.72);color:#fff;font:600 9.5px/1 var(--mono)}
+.job-q:empty{display:none}
+.job-main{min-width:0}
+.job-top{display:flex;align-items:baseline;gap:9px;min-width:0}
+.job-title{flex:0 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:14px;font-weight:600}
+.job-by{flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:13px;color:var(--ink-2)}
+.job-by:not(:empty)::before{content:'· ';color:var(--ink-3)}
+.job-tags{flex:none;font:500 11.5px var(--mono);color:var(--ink-3);white-space:nowrap}
+.job-pct{flex:none;min-width:3.4em;text-align:right;font:600 15px/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.wave{display:block;width:100%;height:38px;margin:6px 0 4px}
+.job[data-state="done"] .wave{cursor:pointer}
+.job-sub{display:flex;flex-wrap:wrap;align-items:center;gap:3px 14px;min-height:18px;font:400 12px/1.4 var(--mono);color:var(--ink-2)}
+.job-sub>span:empty{display:none}
+.job-phase{display:inline-flex;align-items:center;gap:7px;min-width:0;color:var(--ink)}
+.job-phase .ph{overflow:hidden;text-overflow:ellipsis}
+.job-phase i{flex:none;width:7px;height:7px;border-radius:50%;background:var(--ink-3);transition:background .3s,box-shadow .3s}
+.job[data-state="downloading"] .job-phase i{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.job:is([data-state="queued"],[data-state="starting"],[data-state="processing"]) .job-phase i{background:var(--accent);animation:api-wait 1s ease-in-out infinite}
+.job[data-state="done"] .job-phase i{background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.job[data-state="error"]{border-color:var(--bad-edge)}
+.job[data-state="error"] .job-phase{color:var(--bad)}
+.job[data-state="error"] .job-phase i{background:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
+.job[data-state="cancelled"]{opacity:.7}
+.job-time{color:var(--accent);font-weight:500}
+.job.now .job-eta{display:none}
+.job-hint{flex-basis:100%;font-family:var(--sans);font-size:12.5px;color:var(--ink-3)}
+.job-act{display:flex;align-items:center;gap:6px}
+.job-act .btn{display:inline-flex;align-items:center;gap:6px}
+.job-act .btn svg{width:14px;height:14px}
+.job-x{appearance:none;width:30px;height:30px;padding:0;border:0;border-radius:8px;background:transparent;color:var(--ink-3);display:grid;place-items:center;cursor:pointer;transition:background .15s,color .15s,transform .2s var(--spring)}
+.job-x:hover{background:var(--panel-2);color:var(--ink)}
+.job-x:active{transform:scale(.9)}
+.job-x:disabled{opacity:.35;cursor:not-allowed}
+.job-x svg{width:14px;height:14px}
+/* done: a check draws itself in next to 100 % (the copy buttons' tick) */
+.job-ok{display:inline-grid;place-items:center;width:18px;height:18px;margin-left:6px;vertical-align:-3px;color:var(--ok);opacity:0;transform:scale(.6);transition:opacity .2s,transform .35s var(--spring)}
+.job-ok svg{width:16px;height:16px}
+.job-ok path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .45s var(--ease-out) .08s}
+.job[data-state="done"] .job-ok{opacity:1;transform:none}
+.job[data-state="done"] .job-ok path{stroke-dashoffset:0}
+@media (max-width:700px){
+  .job{grid-template-columns:56px minmax(0,1fr);gap:12px}
+  .cv{width:56px;height:56px}
+  .job-act{grid-column:1/-1;justify-content:flex-end}
+  .job-tags{display:none}
+}
+
+.foot a{color:var(--ink-2);text-decoration:none;border-bottom:1px dashed var(--line)}
+.foot a:hover{color:var(--accent);border-color:var(--accent)}
+.foot .keys-hint kbd{margin:0 1px}

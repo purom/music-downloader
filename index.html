@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Music Downloader</title>
+<link rel="icon" href="static/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="static/styles.css">
+<link rel="stylesheet" href="static/music.css">
+<script>/*__BOOT__*/</script>
+</head>
+<body class="paused">
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <h1 class="sr">Music Downloader</h1>
+      <nav class="pages" aria-label="App"><span class="page-ind" aria-hidden="true"></span>
+        <span class="page-t on">
+          <svg class="logo eq" id="logo" viewBox="0 0 52 30" aria-hidden="true">
+            <rect class="eb" x="7.5" y="3" width="5" height="24" rx="2.5"/><rect class="eb" x="15.5" y="3" width="5" height="24" rx="2.5"/><rect class="eb" x="23.5" y="3" width="5" height="24" rx="2.5"/><rect class="eb" x="31.5" y="3" width="5" height="24" rx="2.5"/><rect class="eb" x="39.5" y="3" width="5" height="24" rx="2.5"/>
+          </svg>
+          <span class="lg">Music Downloader</span><span class="sh">Music</span>
+        </span>
+      </nav>
+      <p class="page-sub">Songs, albums and playlists from YouTube — tagged, with cover art, in the format you pick</p>
+    </div>
+    <div class="top-r">
+      <div class="menu" id="status-menu">
+        <button type="button" class="api-badge" id="api-badge" data-state="wait" aria-haspopup="menu" aria-expanded="false" title="What's installed"><i aria-hidden="true"></i><span>Checking…</span></button>
+        <div class="menu-pop" id="status-pop" role="menu" hidden></div>
+      </div>
+      <label class="check motion-t"><input type="checkbox" id="motion-on"><span>Animations</span></label>
+      <div class="tabs" id="mode-tabs" role="tablist" aria-label="What to download"><span class="tab-ind" aria-hidden="true"></span>
+        <button type="button" class="tab" role="tab" data-mode="audio" aria-selected="true"><span class="k">01</span><span class="lg">Audio</span><span class="sh">Audio</span></button>
+        <button type="button" class="tab" role="tab" data-mode="video" aria-selected="false"><span class="k">02</span><span class="lg">Music video</span><span class="sh">Video</span></button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page" id="page">
+    <div class="layout">
+      <div class="card" id="opts">
+        <div class="step" data-step><span class="num">1</span><h2>Link</h2></div>
+        <div class="stepper urlbox" id="urlbox">
+          <span class="url-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6.6 9.4a2.9 2.9 0 0 0 4.1 0l2.2-2.2a2.9 2.9 0 0 0-4.1-4.1l-1 1"/><path d="M9.4 6.6a2.9 2.9 0 0 0-4.1 0L3.1 8.8a2.9 2.9 0 0 0 4.1 4.1l1-1"/></svg></span>
+          <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a song, album or playlist link…" aria-label="Link">
+          <button type="button" id="paste-btn" title="Paste from the clipboard" aria-label="Paste"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><rect x="3.5" y="3" width="9" height="11" rx="1.6"/><path d="M6 3v-.6c0-.5.4-.9.9-.9h2.2c.5 0 .9.4.9.9V3M6 7.5h4M6 10h4"/></svg></button>
+          <button type="button" id="fetch-btn" title="Read the link (Enter)" aria-label="Read the link"><svg class="i-go" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg><svg class="i-busy" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="3" width="2.4" height="10" rx="1.2"/><rect x="6.8" y="3" width="2.4" height="10" rx="1.2"/><rect x="10.6" y="3" width="2.4" height="10" rx="1.2"/></svg></button>
+        </div>
+        <span class="hint sans">YouTube or YouTube Music. Paste with <kbd>Ctrl</kbd> <kbd>V</kbd> anywhere on the page.</span>
+
+        <section class="opt-panel" data-panel="audio">
+          <div class="step" data-step><span class="num">2</span><h2>Format</h2></div>
+          <div class="seg two" id="a-seg"></div>
+          <span class="hint sans fmt-note">YouTube's audio is already compressed (Opus about 130 kbps, AAC 128 kbps). <b>Original</b> keeps it bit for bit; MP3 320 and FLAC make bigger files, not better-sounding ones.</span>
+          <div id="abr-wrap">
+            <div class="step" data-step><span class="num">3</span><h2>Bitrate</h2></div>
+            <div class="units wide" id="abr-units" role="group" aria-label="MP3 bitrate">
+              <button type="button" data-abr="320" aria-pressed="true">320k</button><button type="button" data-abr="256" aria-pressed="false">256k</button><button type="button" data-abr="192" aria-pressed="false">192k</button><button type="button" data-abr="128" aria-pressed="false">128k</button>
+            </div>
+          </div>
+        </section>
+        <section class="opt-panel" data-panel="video" hidden>
+          <div class="step" data-step><span class="num">2</span><h2>Quality</h2></div>
+          <div class="seg two" id="q-seg"></div>
+          <div class="step" data-step><span class="num">3</span><h2>Codec</h2></div>
+          <div class="seg two" id="c-seg"></div>
+          <div class="step" data-step><span class="num">4</span><h2>Container</h2></div>
+          <div class="units wide" id="ct-units" role="group" aria-label="Container">
+            <button type="button" data-ct="auto" aria-pressed="true">Auto</button><button type="button" data-ct="mp4" aria-pressed="false">MP4</button><button type="button" data-ct="mkv" aria-pressed="false">MKV</button><button type="button" data-ct="webm" aria-pressed="false">WebM</button>
+          </div>
+          <span class="hint sans" id="ct-hint"></span>
+          <label class="check" id="hdr-row" hidden><input type="checkbox" id="o-hdr"><span>Prefer HDR <em>— looks washed out on non-HDR screens</em></span></label>
+        </section>
+
+        <div id="lang-wrap" hidden><div class="flabel">Audio track</div><div class="chips" id="lang-chips"></div></div>
+
+        <div class="step" data-step><span class="num">4</span><h2>Tags &amp; cover</h2></div>
+        <label class="check"><input type="checkbox" id="o-tags"><span>Artist, title, album &amp; year</span></label>
+        <label class="check"><input type="checkbox" id="o-art"><span><span id="art-text">Square album art</span> <em id="art-note"></em></span></label>
+        <label class="check"><input type="checkbox" id="o-cut"><span>Cut the non-music parts <em>— intros and talking, via SponsorBlock</em></span></label>
+
+        <div class="step" data-step><span class="num">5</span><h2>File names</h2></div>
+        <div class="units wide two" id="nm-units" role="group" aria-label="File names">
+          <button type="button" data-nm="artist-title" aria-pressed="true">Artist – Title</button><button type="button" data-nm="title" aria-pressed="false">Title</button>
+        </div>
+        <span class="name-eg" id="name-eg"></span>
+
+        <div class="step" data-step><span class="num">6</span><h2>Save to</h2></div>
+        <div class="stepper pathbox">
+          <input id="folder" type="text" autocomplete="off" spellcheck="false" aria-label="Music folder">
+          <button type="button" id="browse-btn" title="Choose a folder…" aria-label="Choose a folder"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M1.8 4.2c0-.7.5-1.2 1.2-1.2h3l1.4 1.6H13c.7 0 1.2.5 1.2 1.2v6.2c0 .7-.5 1.2-1.2 1.2H3c-.7 0-1.2-.5-1.2-1.2z"/></svg></button>
+          <button type="button" id="openf-btn" title="Open the folder" aria-label="Open the folder"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 2.5h4v4M13.5 2.5l-6 6M12 9.5V13a.5.5 0 0 1-.5.5H3a.5.5 0 0 1-.5-.5V4.5A.5.5 0 0 1 3 4h3.5"/></svg></button>
+        </div>
+
+        <details class="stock" id="adv">
+          <summary>Advanced <b id="adv-sum"></b></summary>
+          <div class="stock-body">
+            <div class="flabel">Cookies from a browser</div>
+            <div class="units wide five" id="ck-units" role="group" aria-label="Take cookies from">
+              <button type="button" data-ck="" aria-pressed="true">Off</button><button type="button" data-ck="firefox" aria-pressed="false">Firefox</button><button type="button" data-ck="chrome" aria-pressed="false">Chrome</button><button type="button" data-ck="edge" aria-pressed="false">Edge</button><button type="button" data-ck="brave" aria-pressed="false">Brave</button>
+            </div>
+            <span class="hint sans">For age-restricted or members-only songs, your private playlists, or when YouTube asks to confirm you're not a bot. Firefox works best; close Chrome / Edge first.</span>
+            <div class="flabel">Extra yt-dlp options</div>
+            <textarea id="extra" spellcheck="false" rows="3" placeholder="--embed-subs --sub-langs en"></textarea>
+            <div class="stock-foot"><span class="hint">Go after the app's own options, so they win. E.g. <code>--proxy socks5://127.0.0.1:1080</code>, <code>--limit-rate 2M</code></span><button type="button" class="linkbtn" id="extra-clear">Clear</button></div>
+          </div>
+        </details>
+      </div>
+
+      <div class="side">
+        <div class="card results" id="res" aria-live="polite"></div>
+        <section class="card viz dls" id="dls">
+          <div class="viz-head">
+            <div class="viz-title"><h3>Downloads</h3><span class="meta" id="dl-meta"></span></div>
+            <div class="viz-ctrl"><button type="button" class="btn sm" id="clear-btn" hidden>Clear finished</button></div>
+          </div>
+          <div class="jobs" id="jobs"><p class="empty-note" id="jobs-empty">Songs you download show up here, and play right here once they land. Downloads keep going if you close this tab: the app's window does the work.</p></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p class="keys-hint">Keyboard: <kbd>Ctrl</kbd> <kbd>V</kbd> paste a link · <kbd>Enter</kbd> read it · <kbd>Ctrl</kbd> <kbd>Enter</kbd> download · <kbd>Space</kbd> play / pause · <kbd>1</kbd> <kbd>2</kbd> audio / music video.</p>
+    <p>Downloads with <a href="https://github.com/yt-dlp/yt-dlp" target="_blank" rel="noopener">yt-dlp</a> and ffmpeg. Only download what you have the right to keep.</p>
+    <p class="credit">Made by Puro.</p>
+  </footer>
+</div>
+<audio id="player" preload="none"></audio>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="corner" id="corner"><div class="alerts" id="alerts" aria-live="assertive"></div></div>
+<script src="static/helpers.js"></script>
+<script src="static/motion.js"></script>
+<script src="static/scope.js"></script>
+<script src="static/music.js"></script>
+</body>
+</html>
