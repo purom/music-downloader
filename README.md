@@ -11,17 +11,23 @@ A small app that runs on your own computer. Paste a YouTube or YouTube Music lin
 
 ## Start
 
-**Windows:** install Python 3.10 or newer from [python.org](https://www.python.org/downloads/) (tick *Add python.exe to PATH*), then double-click **`Start.bat`**.
+**Windows:** double-click **`Start.bat`**. That's all: it installs anything missing, then opens the page.
 
-**macOS / Linux:** run `./start.sh`.
+- **Python:** if Python 3.11 to 3.15 isn't installed, it installs Python 3.14 from python.org for your user account. No admin rights are needed, and it runs the installer only if it's signed by the Python Software Foundation.
+- **Libraries:** it makes a private `.venv` folder and installs the libraries below into it (about 120 MB).
+- **Updates:** later starts take a few seconds. Once a day it checks for library updates, because yt-dlp has to keep up with YouTube.
 
-The first start creates a private `.venv` folder and installs these (about 120 MB, one or two minutes):
+If Windows SmartScreen stops Start.bat ("Windows protected your PC"), click **More info**, then **Run anyway**.
+
+**macOS / Linux:** install Python 3.11 or newer, then run `./start.sh`.
+
+The libraries the first start installs:
 
 - yt-dlp with its YouTube challenge solver
 - Deno, the JavaScript runtime that YouTube downloads need now
 - ffmpeg, which converts, tags and adds the covers
 
-After that the page opens at <http://127.0.0.1:8765>. Keep the black window open, because closing it stops the app. Closing the browser tab doesn't stop running downloads. Songs go to your Music folder unless you pick another one.
+Then the page opens at <http://127.0.0.1:8765>. Keep the black window open, because closing it stops the app. Closing the browser tab doesn't stop running downloads. Songs go to your Music folder unless you pick another one.
 
 Manual start, if you prefer: `python -m pip install -r requirements.txt`, then `python app.py`. Options:
 
